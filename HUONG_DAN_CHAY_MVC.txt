@@ -1,0 +1,33 @@
+HƯỚNG DẪN CÀI ĐẶT VÀ CHẠY ỨNG DỤNG WEB PHP MVC + MYSQL
+
+1. CẤU TRÚC THƯ MỤC NỘP BÀI (DA_LTW_2311553420)
+- DA_LTW_2311553420_BaoCao.docx : File báo cáo đồ án đã chỉnh sửa Mục lục, Danh mục hình & Số trang.
+- website_mvc/                   : Thư mục mã nguồn ứng dụng web theo kiến trúc MVC.
+  ├── index.php                  : Front Controller điều hướng chính
+  ├── database.sql               : File khởi tạo CSDL MySQL và dữ liệu mẫu
+  ├── config/database.php        : Cấu hình kết nối PDO MySQL
+  ├── models/StudentModel.php    : Tầng Model truy vấn dữ liệu
+  ├── controllers/DashboardController.php : Tầng Controller xử lý nghiệp vụ
+  ├── views/                     : Tầng View giao diện (layouts + pages)
+  └── public/css/style.css       : Giao diện Responsive
+
+2. CÁC BƯỚC CHẠY TRÊN XAMPP / LARAGON
+Bước 1: Copy thư mục `website_mvc` vào thư mục `C:\xampp\htdocs\` (hoặc `C:\laragon\www\`).
+Bước 2: Mở XAMPP Control Panel, khởi động Apache và MySQL.
+Bước 3: Truy cập `http://localhost/phpmyadmin`, tạo database mới tên `student_performance_db` và chọn tab Import -> chọn tệp `website_mvc/database.sql` -> bấm Go.
+Bước 4: Mở trình duyệt và truy cập địa chỉ: `http://localhost/website_mvc/`
+
+
+3. CÁC CHỨC NĂNG BỔ SUNG
+- Trang đầu có lựa chọn Trang quản lý hoặc Cổng học sinh.
+- Quản lý: tài khoản admin / mật khẩu 123456.
+- Học sinh: mã học sinh (ví dụ HS001) / mật khẩu dùng chung 1111.
+- Học sinh xem dữ liệu gắn với mã của mình và gửi khiếu nại/báo cáo; quản lý tiếp nhận, cập nhật trạng thái và phản hồi.
+- Quản lý có thể sửa thông tin và ngừng kích hoạt học sinh. Thao tác ngừng kích hoạt giữ lại dữ liệu học tập.
+
+4. CẬP NHẬT CSDL
+- Nếu tạo CSDL mới: Import website_mvc/database.sql.
+- Nếu đã có CSDL cũ: sao lưu trước, sau đó chạy website_mvc/database_upgrade_existing.sql đúng một lần để thêm các cột và bảng mới. Không chạy file nâng cấp nhiều lần vì các lệnh ALTER TABLE không dành cho chạy lặp.
+- Có thể điền tên học sinh ở cột full_name trong bảng student_records. Nếu để trống, hệ thống tạm hiển thị mã học sinh.
+
+LƯU Ý BẢO MẬT: Thông tin đăng nhập hiện là cấu hình mẫu để chạy thử đồ án. Không triển khai công khai với mật khẩu mặc định; cần chuyển sang lưu mật khẩu đã băm, phân quyền và cấu hình bảo mật phiên trước khi đưa lên môi trường thật.
